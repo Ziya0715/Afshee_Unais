@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="A Love Story of Afsheen and Unais. Two hearts, one beautiful story.">
+  <meta name="theme-color" content="#A4133C">
+  <title>A Love Story of Afsheen &amp; Unais</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23A4133C' d='M12 21s-6.7-4.4-9.3-8.1C.8 10.3.5 7.4 2.2 5.6 3.9 3.8 6.6 3.6 8.4 5.1 9.4 6 10.6 7.2 12 9c1.4-1.8 2.6-3 3.6-3.9 1.8-1.5 4.5-1.3 6.2.5 1.7 1.8 1.4 4.7-.5 7.3C18.7 16.6 12 21 12 21z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+  <!-- Shown only if JavaScript is unavailable, so the letter can still be read -->
+  <noscript>
+    <style>
+      body { overflow: auto !important; }
+      .loader, .welcome, #ambient, .music-btn { display: none !important; }
+      .nav { opacity: 1 !important; visibility: visible !important; }
+      .enter, .reveal, .welcome-inner > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .letter-panel { grid-template-rows: 1fr !important; margin-top: 2rem !important; }
+    </style>
+  </noscript>
+
+  <!-- Romantic loading curtain -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Opening your love story">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <svg class="loader-heart" viewBox="0 0 100 90" aria-hidden="true">
+      <path class="loader-fill" d="M50 84C22 62 6 46 6 30 6 16 16 8 28 12 38 16 46 26 50 34 54 26 62 16 72 12 84 8 94 16 94 30 94 46 78 62 50 84Z"/>
+      <path class="loader-path" pathLength="1" d="M50 84C22 62 6 46 6 30 6 16 16 8 28 12 38 16 46 26 50 34 54 26 62 16 72 12 84 8 94 16 94 30 94 46 78 62 50 84Z"/>
+    </svg>
+    <p class="loader-names">Afsheen <span>&amp;</span> Unais</p>
+    <p class="loader-note">Writing our story…</p>
+  </div>
+
+  <!-- Edge-of-screen floating hearts for the main story -->
+  <div id="ambient" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Section 1: full-screen welcome. Clicking the button reveals the story. -->
+  <section class="welcome" id="welcome" aria-label="Welcome">
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
+    <div class="float-field" id="welcomeField" aria-hidden="true"></div>
+    <div class="welcome-inner">
+      <div class="orbit-wrap" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit-heart"><i class="fa-solid fa-heart"></i></div>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-kicker">A Love Story of</span>
+        <span class="hero-names">Afsheen <em>&amp;</em> Unais</span>
+        <span class="hero-emoji">❤️</span>
+      </h1>
+      <p class="hero-sub">Two Hearts, One Beautiful Story.</p>
+      <button class="btn-glow" id="openHeart" type="button">
+        <span>Open My Heart ❤️</span>
+      </button>
+      <p class="dedication"><span>For Afsheen Fathima</span><span>From Ziyauddeen Unais</span></p>
+    </div>
+  </section>
+
+  <main id="site">
+    <header class="nav" id="nav">
+      <a class="brand" href="#letter">A <span>&amp;</span> U</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Story sections">
+        <a href="#letter">Letter</a>
+        <a href="#story">Our Story</a>
+        <a href="#memories">Memories</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#question">Forever</a>
+        <a href="#finale">Promise</a>
+      </nav>
+    </header>
+
+    <!-- Section 2: love letter inside an envelope -->
+    <section class="section section-letter" id="letter">
+      <div class="wrap">
+        <header class="section-head enter">
+          <div class="chapter">
+            <span class="chapter-no">I</span>
+            <span class="chapter-kicker">The Letter</span>
+          </div>
+          <h2 class="section-title">To My Beautiful Afsheen ❤️</h2>
+          <p class="section-lead">Some words were never meant to stay inside a heart. This one has your name on it.</p>
+          <div class="flourish" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        </header>
+
+        <div class="letter-scene enter enter-late">
+          <p class="seal-hint" id="sealHint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Tap the seal to open your letter</p>
+
+          <!-- Envelope. The seal button opens the letter below. -->
+          <div class="envelope" id="envelope">
+            <div class="env-body" aria-hidden="true"></div>
+            <div class="env-peek" aria-hidden="true"></div>
+            <div class="env-pocket" aria-hidden="true"></div>
+            <div class="env-flap" aria-hidden="true"></div>
+            <button class="env-seal" id="sealBtn" type="button" aria-expanded="false" aria-controls="letterPanel" aria-label="Open the love letter">
+              <span aria-hidden="true">A<span class="seal-heart">♥</span>U</span>
+            </button>
+          </div>
+
+          <div class="letter-panel" id="letterPanel">
+            <div class="letter-clip">
+              <article class="letter-paper">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <p class="letter-date">For you, always</p>
+                <div class="letter-body">
+                  <p>Unna first ponnu paaka vandhappa, nee andha red dress-la romba azhaga irundha. ❤️ Un appearance mattum illa, unkitta pesa vandhappa nee romba vekkapattadhu kooda enakku romba pidichirundhuchu. Andha first meeting-laye en heart konjam konjama unna like panna start panniduchu. 😂❤️</p>
+                  <p>Un silence-um, un maturity-um enakku romba pidichirundhuchu. Unkitta pesa start pannappo nee oru prank pannina paaru, adhuvum enakku nalla irundhuchu. 😂 Appove purinjiduchu, indha ponnu silent-ah irundhaalum, ullukulla nalla mischievous-ah iruppa pola nu!</p>
+                  <p>Actually, nee unnodaya real face-um, un character-um enkitta open-ah sonnadhu enakku romba pidichirundhuchu. Fake-ah irukka try pannama, nee nee-yave irundhadhu enakku romba special-ah irundhuchu. ❤️ Un kitta naan edhaiyum nadikkaama, enna naanave irukka mudiyum-ngradhu enakku romba happy-ah irukku.</p>
+                  <p>Unnodaya Islamic knowledge-um enakku romba pidikkum. Edhavadhu thappu pannina, adha Islamic point of view-la explain panni, adha change pannikka help panra un character-um enakku romba pidichirukku. Unkitta irundhu neraya kathukkanum-nu thonudhu. Enakku oru girlfriend mattum illa, enna nalla vazhiyila guide panra oru beautiful soul kidaichirukka nu feel panren. ❤️</p>
+                  <p>Andha yellow saree-la nee vera level-la irundha! 😍 Unna paathadhukku appuram yellow colour mela enakku oru thani interest vandhuduchu. 😂 Innum neraya saree photos enakku anuppu. Un photos ellathayum memories-ah save panni vechukka poren. Future-la namma old memories paakkumbodhu, indha photos dhaan enakku biggest treasure-ah irukkum.</p>
+                  <p>Innum oru vishayam... Unkitta pesa start pannadhula irundhu phone check panra frequency konjam adhigama aayiduchu. 😂 Un message vandhirukka-nu paakkuradhukku oru thani excitement. Sometimes reply late aana, phone mela kovam varudhu... aana unna mela kovam vara maattengudhu. 🥹❤️</p>
+                  <p>Ippadi ovvoru vishayama yosichu paakkumbodhu, unkitta enakku pidicha vishayangal neraya irukku. Un appearance-la start aana interest, konjam konjama un character, un maturity, un thoughts, un kindness ellathayum therinjukitta piragu innum adhigama aayiduchu.</p>
+                  <p>Un kooda sanda podanum, un kooda sirikkanum, chinna chinna vishayathukku tease pannanum, sometimes unna konjam irritate pannanum... aana kadaisila ellathayum marandhuttu unna sirikka vaikka mattum dhaan aasai. 😂❤️</p>
+                  <p>Final-ah, unna paakka vandhappo enakku 26 age aagiduchu-nu thonuchu. 😂 Innum evlo naal wait panradhu? Life-la ella vishayathukkum oru timing irukku, aana unna love panradhukku mattum enakku seekiram permission kidaichiduchu pola! ❤️</p>
+                  <p class="love-say">So, romba yosikkama takkunu solliduren...</p>
+                  <p class="love-shout">I LOVE YOU, AFSHEEN! ❤️😘</p>
+                  <p>Inime un happiness-la mattum illa, un kashtathulayum un kooda irukkanum. Unna sirikka vaikka mudinja naalum, unakku support-ah irukka mudinja naalum, adhu dhaan enakku romba special.</p>
+                  <p class="love-promise">Insha Allah, namma rendu peroda indha beautiful journey romba azhagana memories-oda continue aaganum. ❤️🫂</p>
+                </div>
+                <p class="signature">
+                  <span>With all my heart,</span>
+                  <strong>Ziyauddeen Unais</strong>
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#F8EAF3" d="M0 48C180 88 360 8 560 36C820 72 1040 16 1280 42C1360 52 1440 40 1440 40V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Section 3: timeline. Edit the dates and paragraphs in each card. -->
+    <section class="section section-story" id="story">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="chapter">
+            <span class="chapter-no">II</span>
+            <span class="chapter-kicker">Our Story</span>
+          </div>
+          <h2 class="section-title">Our Love Story</h2>
+          <p class="section-lead">Every forever begins with a single, brave moment. These are ours.</p>
+          <div class="flourish" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        </header>
+
+        <!-- ✎ EDIT YOUR DATES AND MEMORIES: change each <time> and paragraph. -->
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <article class="timeline-card glass">
+              <time datetime="2026-09-26">26 September 2026</time>
+              <h3>Our First Meet</h3>
+              <p>It was your birthday, and I saw you at the Poonu Pakura function. One look, and our story quietly began.</p>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <article class="timeline-card glass">
+              <time datetime="2026-11-13">13 November 2026</time>
+              <h3>Sweets and Laughter</h3>
+              <p>Our second meet was in front of your home. There were so many sweets we exchanged, and it turned into the funniest, sweetest little moment.</p>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <article class="timeline-card glass">
+              <time datetime="2026-12-02">2 December 2026</time>
+              <h3>Beside You at the Hospital</h3>
+              <p>Our third meet was on 2 December, at the hospital, during your trip, when typhoid had made you weak. I was there with you.</p>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <article class="timeline-card glass timeline-loading">
+              <time>Still writing</time>
+              <h3>A Lot of Memories Loading</h3>
+              <p class="loading-line"><span></span><span></span><span></span> More of us is on the way.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FFF5F7" d="M0 40C220 8 420 82 680 46C960 8 1180 70 1440 32V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Section 4: photo gallery. Replace the image addresses with your own photos. -->
+    <section class="section section-memories" id="memories">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="chapter">
+            <span class="chapter-no">III</span>
+            <span class="chapter-kicker">Memories</span>
+          </div>
+          <h2 class="section-title">Our Memories</h2>
+          <p class="section-lead">Photographs can fade. What I feel when I look at you does not. Tap a heart to open it.</p>
+          <div class="flourish" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        </header>
+
+        <!--
+          ✎ REPLACE PHOTOS
+          Change each img src to your own picture, for example: images/us-1.jpg
+          Update the alt text and the figcaption to match the memory.
+          The heart frame and full-screen view keep working.
+        -->
+        <div class="gallery">
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: Where my heart feels at home">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>Where my heart feels at home</figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: My favourite place is beside you">
+                <img src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>My favourite place is beside you</figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: The softness I found in you">
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>The softness I found in you</figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: Flowers still remind me of you">
+                <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>Flowers still remind me of you</figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: Every petal feels like your name">
+                <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>Every petal feels like your name</figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <div class="heart-wrap">
+              <button class="heart-frame" type="button" aria-label="Open memory: Any road, as long as it is ours">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=900&amp;h=1000&amp;q=70" alt="Placeholder romantic photo. Replace with your own picture." width="900" height="1000" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <figcaption>Any road, as long as it is ours</figcaption>
+          </figure>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#F6F0FB" d="M0 52C240 12 480 86 760 40C1040 0 1240 64 1440 36V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Section 5: reasons -->
+    <section class="section section-reasons" id="reasons">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="chapter">
+            <span class="chapter-no">IV</span>
+            <span class="chapter-kicker">Why You</span>
+          </div>
+          <h2 class="section-title">Reasons Why I Love You</h2>
+          <p class="section-lead">If I tried to count them all, forever would run out of numbers. Here are a few I carry every day.</p>
+          <div class="flourish" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        </header>
+
+        <div class="reasons-grid">
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-face-smile-beam"></i></div>
+            <h3>Your Beautiful Smile</h3>
+            <p>It finds me even on quiet days and makes the whole world softer.</p>
+          </article>
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <h3>Your Caring Heart</h3>
+            <p>The way you love is gentle, honest, and impossible to forget.</p>
+          </article>
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-face-grin-hearts"></i></div>
+            <h3>Your Cute Anger</h3>
+            <p>Even your little storms are adorable, and I would choose them every time.</p>
+          </article>
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></div>
+            <h3>Your Beautiful Eyes</h3>
+            <p>In them I see calm, wonder, and a home I never want to leave.</p>
+          </article>
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-sun"></i></div>
+            <h3>The Happiness You Bring</h3>
+            <p>You turned ordinary moments into the memories I love most.</p>
+          </article>
+          <article class="reason-card glass reveal">
+            <i class="fa-solid fa-heart reason-watermark" aria-hidden="true"></i>
+            <div class="reason-icon" aria-hidden="true"><i class="fa-solid fa-infinity"></i></div>
+            <h3>Simply Because You're You</h3>
+            <p>No reason could ever be bigger than the miracle of you being you.</p>
+          </article>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#5A0F28" d="M0 34C200 78 460 8 720 40C1000 74 1220 16 1440 46V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Section 6: the question. Either answer celebrates. -->
+    <section class="section section-question" id="question">
+      <div class="float-field" id="questionField" aria-hidden="true"></div>
+      <div class="wrap question-inner">
+        <div class="chapter chapter-light reveal">
+          <span class="chapter-no">V</span>
+          <span class="chapter-kicker">The Question</span>
+        </div>
+        <p class="question-kicker reveal">Hey Afsheen, Can I Ask You Something? ❤️</p>
+        <h2 class="question-title reveal">Will You Stay With Me Forever?</h2>
+        <div class="choice-row reveal">
+          <button class="btn-yes" id="yesBtn" type="button">YES ❤️</button>
+          <button class="btn-yes btn-yes-alt" id="ofCourseBtn" type="button">Of Course! 💖</button>
+        </div>
+        <div class="answer" id="answer">
+          <div class="answer-hearts" aria-hidden="true">
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <p class="answer-text" tabindex="-1">Every love story is beautiful, but ours is my favourite. I want to create a million more memories with you. ❤️</p>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FFF8F5" d="M0 46C260 10 520 84 780 42C1040 4 1260 70 1440 36V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- Section 7: closing promise -->
+    <section class="section section-finale" id="finale">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div class="chapter">
+            <span class="chapter-no">VI</span>
+            <span class="chapter-kicker">Always</span>
+          </div>
+          <div class="flourish" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        </header>
+        <article class="finale-letter glass reveal">
+          <p class="finale-dear">Dear Afsheen Fathima,</p>
+          <p>You are not just a part of my life; you are one of the most beautiful reasons behind my happiness.</p>
+          <p>No matter where life takes us, I hope we continue choosing each other, supporting each other, laughing together, and making beautiful memories.</p>
+          <p class="finale-forever">Forever isn't long enough with you.</p>
+          <p class="finale-sign">With All My Love,<span>Your Ziyauddeen Unais ❤️</span></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <i class="fa-solid fa-heart" aria-hidden="true"></i>
+      <p>Made with love for Afsheen Fathima</p>
+      <p class="footer-sign">Ziyauddeen Unais</p>
+    </footer>
+  </main>
+
+  <!-- Music starts only after a click. An original melody plays in the browser — no audio file needed. -->
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play background music">
+    <span class="icon-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+    <span class="icon-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Full-screen photo view -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Memory">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close photo"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption>
+        <span id="lbCap"></span>
+        <span id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+
+  <!-- Heart-shaped frame used by the gallery -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.93 C0.5,0.93 0.08,0.62 0.08,0.38 C0.08,0.2 0.22,0.08 0.36,0.14 C0.44,0.18 0.48,0.26 0.5,0.32 C0.52,0.26 0.56,0.18 0.64,0.14 C0.78,0.08 0.92,0.2 0.92,0.38 C0.92,0.62 0.5,0.93 0.5,0.93 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
