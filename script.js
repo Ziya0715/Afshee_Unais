@@ -4,8 +4,7 @@
    Gallery photos: replace each img src (and its alt text).
    Timeline: edit the dates and paragraphs in the story section.
 
-   Music is an original soft melody generated in the browser.
-   It starts only after a click — never on its own.
+   Music file: assest/music/ (plays only after a click).
    ========================================================= */
 
 'use strict';
@@ -369,120 +368,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* -------------------------------------------------------
-     Background music — original music-box phrase
+     Background music from assest/music
+     Starts only after a click. Pause keeps the place in the song.
      ------------------------------------------------------- */
   const music = {
-    ctx: null,
-    master: null,
+    audio: new Audio(encodeURI('assest/music/Tum Hi Ho Music Ringtone Arijit Singh Aashiqui 2 Romantic Ringtone 2026.mp3')),
     playing: false,
     wasPlaying: false,
-    step: 0,
-    nextTime: 0,
-    timer: 0,
-    bpm: 66,
-    loop: 32,
-    // [start beat, midi note, length in beats]
-    melody: [
-      [0, 76, 2], [2, 79, 1], [3, 81, 1], [4, 79, 2], [6, 76, 1], [7, 74, 1],
-      [8, 74, 2], [10, 77, 1], [11, 79, 1], [12, 77, 2], [14, 74, 1], [15, 71, 1],
-      [16, 72, 2], [18, 76, 1], [19, 81, 1], [20, 79, 2], [22, 76, 1], [23, 74, 1],
-      [24, 72, 2], [26, 69, 1], [27, 72, 1], [28, 77, 2], [30, 76, 1], [31, 74, 1]
-    ],
-    chords: [
-      [48, 52, 55, 59],
-      [43, 50, 55, 59],
-      [45, 52, 57, 60],
-      [41, 48, 53, 57]
-    ],
-
-    midi(note) {
-      return 440 * (2 ** ((note - 69) / 12));
-    },
-
-    impulse(seconds) {
-      const rate = this.ctx.sampleRate;
-      const length = Math.floor(rate * seconds);
-      const buffer = this.ctx.createBuffer(2, length, rate);
-      for (let channel = 0; channel < 2; channel += 1) {
-        const data = buffer.getChannelData(channel);
-        for (let i = 0; i < length; i += 1) {
-          data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 2.5;
-        }
-      }
-      return buffer;
-    },
-
-    ensure() {
-      if (this.ctx) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      this.ctx = new AudioCtx();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0.0001;
-
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 2200;
-
-      const dry = this.ctx.createGain();
-      dry.gain.value = 0.82;
-
-      const reverb = this.ctx.createConvolver();
-      reverb.buffer = this.impulse(1.7);
-      const wet = this.ctx.createGain();
-      wet.gain.value = 0.38;
-
-      this.master.connect(filter);
-      filter.connect(dry);
-      dry.connect(this.ctx.destination);
-      filter.connect(reverb);
-      reverb.connect(wet);
-      wet.connect(this.ctx.destination);
-    },
-
-    tone(freq, time, duration, type, volume) {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, time);
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.exponentialRampToValueAtTime(volume, time + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(duration, 0.08));
-      osc.connect(gain);
-      gain.connect(this.master);
-      osc.start(time);
-      osc.stop(time + duration + 0.06);
-    },
-
-    playBeat(beat, time) {
-      const beatDur = 60 / this.bpm;
-      this.melody.forEach(([start, note, length]) => {
-        if (start !== beat) return;
-        const dur = length * beatDur * 0.92;
-        this.tone(this.midi(note), time, dur, 'triangle', 0.07);
-        this.tone(this.midi(note - 12), time, dur, 'sine', 0.028);
-      });
-      if (beat % 8 === 0) {
-        const chord = this.chords[beat / 8];
-        chord.forEach((note) => {
-          this.tone(this.midi(note), time, beatDur * 7.4, 'sine', 0.02);
-        });
-      }
-    },
-
-    schedule() {
-      if (!this.playing || !this.ctx) return;
-      const horizon = this.ctx.currentTime + 0.4;
-      const beatDur = 60 / this.bpm;
-      let guard = 0;
-      while (this.playing && this.nextTime < horizon && guard < 12) {
-        this.playBeat(this.step % this.loop, this.nextTime);
-        this.nextTime += beatDur;
-        this.step += 1;
-        guard += 1;
-      }
-      this.timer = window.setTimeout(() => this.schedule(), 110);
-    },
 
     setButton(on) {
       musicBtn.classList.toggle('is-on', on);
@@ -490,51 +382,65 @@ document.addEventListener('DOMContentLoaded', () => {
       musicBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
     },
 
-    play() {
+    remember() {
       try {
-        this.ensure();
-      } catch (error) {
-        return;
-      }
-      if (!this.ctx) return;
-      const now = this.ctx.currentTime;
-      if (this.ctx.state === 'suspended') {
-        const resumed = this.ctx.resume();
-        if (resumed && typeof resumed.catch === 'function') resumed.catch(() => {});
-      }
-      this.master.gain.cancelScheduledValues(now);
-      this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
-      this.master.gain.linearRampToValueAtTime(0.9, now + 0.7);
-      if (this.playing) return;
+        sessionStorage.setItem('afsheen-music-on', this.playing && !this.audio.paused ? '1' : '0');
+        sessionStorage.setItem('afsheen-music-time', String(this.audio.currentTime || 0));
+      } catch (err) { /* storage can be blocked */ }
+    },
+
+    play() {
+      this.audio.loop = true;
+      this.audio.volume = 0.75;
+      try {
+        const saved = Number(sessionStorage.getItem('afsheen-music-time'));
+        if (saved > 0.35 && this.audio.currentTime < 0.25) this.audio.currentTime = saved;
+      } catch (err) { /* start from the beginning */ }
+      const started = this.audio.play();
       this.playing = true;
-      this.step = 0;
-      this.nextTime = now + 0.06;
-      this.schedule();
       this.setButton(true);
+      if (started && typeof started.catch === 'function') {
+        started.catch(() => {
+          this.playing = false;
+          this.setButton(false);
+        });
+      }
+      this.remember();
     },
 
     stop() {
+      this.audio.pause();
       this.playing = false;
-      window.clearTimeout(this.timer);
-      if (!this.ctx) return;
-      const now = this.ctx.currentTime;
-      this.master.gain.cancelScheduledValues(now);
-      this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
-      this.master.gain.linearRampToValueAtTime(0.0001, now + 0.3);
       this.setButton(false);
+      this.remember();
     },
 
     toggle() {
-      if (this.playing) this.stop();
+      if (this.playing && !this.audio.paused) this.stop();
       else this.play();
     }
   };
 
   musicBtn.addEventListener('click', () => music.toggle());
 
+  music.audio.addEventListener('timeupdate', () => {
+    if (music.playing && !music.audio.paused) music.remember();
+  });
+
+  window.addEventListener('pagehide', () => music.remember());
+
+  document.querySelectorAll('a[href="next.html"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('afsheen-music-on', '1');
+        sessionStorage.setItem('afsheen-music-time', String(music.audio.currentTime || 0));
+      } catch (err) { /* the next page still starts the song */ }
+    });
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (music.playing) {
+      if (music.playing && !music.audio.paused) {
         music.wasPlaying = true;
         music.stop();
       }
